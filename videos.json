@@ -1,21 +1,12 @@
 {
- "updatedAt": "2026-12-01T21:27:20.075Z",
+ "updatedAt": "2026-12-02T17:33:04.018Z",
  "videos": [
-  {
-   "id": "ow10Ae3lj8Q",
-   "lang": "hi",
-   "title": "Yeshu ka janam",
-   "channel": "YeshuVaani Studio",
-   "views": 470,
-   "publishedAt": "2026-12-01T02:56:51Z",
-   "tags": []
-  },
   {
    "id": "ISCveaK3lqw",
    "lang": "hi",
    "title": "3 दिन मछली के पेट में… क्या कोई ज़िंदा बच सकता है? 🐋 | योना की कहानी #shorts",
    "channel": "YeshuVaani Studio",
-   "views": 450,
+   "views": 1500,
    "publishedAt": "2026-12-01T09:30:32Z",
    "tags": [
     "योना",
@@ -25,6 +16,15 @@
     "biblestoryinhindi",
     "jonah"
    ]
+  },
+  {
+   "id": "ow10Ae3lj8Q",
+   "lang": "hi",
+   "title": "Yeshu ka janam",
+   "channel": "YeshuVaani Studio",
+   "views": 630,
+   "publishedAt": "2026-12-01T02:56:51Z",
+   "tags": []
   },
   {
    "id": "mG9Jn-v9uPo",
@@ -139,6 +139,15 @@
    ]
   },
   {
+   "id": "XQE-EVzyIHA",
+   "lang": "hi",
+   "title": "Two people who never died in the bible",
+   "channel": "YeshuVaani Studio",
+   "views": 74,
+   "publishedAt": "2026-11-30T02:23:57Z",
+   "tags": []
+  },
+  {
    "id": "MKlr66OZbUk",
    "lang": "hi",
    "title": "बाबुल का उल्टा चमत्कार! 🤯 गुम्मट से पिन्तेकुस्त तक | Bible Story in Hindi #shorts",
@@ -155,15 +164,6 @@
    ]
   },
   {
-   "id": "XQE-EVzyIHA",
-   "lang": "hi",
-   "title": "Two people who never died in the bible",
-   "channel": "YeshuVaani Studio",
-   "views": 65,
-   "publishedAt": "2026-11-30T02:23:57Z",
-   "tags": []
-  },
-  {
    "id": "xnjS6LQMhJM",
    "lang": "hi",
    "title": "चरनी में छिपा क्रूस का रहस्य! 😳 | यीशु के जन्म का सच | Christmas Bible Story #shorts",
@@ -177,6 +177,22 @@
     "यीशुकाजन्म",
     "क्रिसमस",
     "bibleshorts"
+   ]
+  },
+  {
+   "id": "5MrEaF7JMi0",
+   "lang": "hi",
+   "title": "साँप को देखो और जीओ?! 😱 पीतल के साँप का छिपा रहस्य | Bible Secrets Hindi #shorts",
+   "channel": "YeshuVaani Studio",
+   "views": 64,
+   "publishedAt": "2026-11-18T11:30:35Z",
+   "tags": [
+    "पीतलकासाँप",
+    "bronzeserpent",
+    "biblesecrets",
+    "biblestoryinhindi",
+    "yeshumasih",
+    "बाइबलरहस्य"
    ]
   },
   {
@@ -196,27 +212,11 @@
    ]
   },
   {
-   "id": "5MrEaF7JMi0",
-   "lang": "hi",
-   "title": "साँप को देखो और जीओ?! 😱 पीतल के साँप का छिपा रहस्य | Bible Secrets Hindi #shorts",
-   "channel": "YeshuVaani Studio",
-   "views": 61,
-   "publishedAt": "2026-11-18T11:30:35Z",
-   "tags": [
-    "पीतलकासाँप",
-    "bronzeserpent",
-    "biblesecrets",
-    "biblestoryinhindi",
-    "yeshumasih",
-    "बाइबलरहस्य"
-   ]
-  },
-  {
    "id": "GWGXL1mrF-E",
    "lang": "hi",
    "title": "1000 साल पहले क्रूस की गवाही?! 😳 भजन 22 का रहस्य | Bible Secrets Hindi #shorts",
    "channel": "YeshuVaani Studio",
-   "views": 52,
+   "views": 53,
    "publishedAt": "2026-11-22T11:30:26Z",
    "tags": [
     "भजन22",
@@ -240,11 +240,27 @@
    ]
   },
   {
+   "id": "KlvWja8mdSA",
+   "lang": "hi",
+   "title": "एक लड़का vs 9 फ़ुट का दानव — कौन जीतेगा? ⚔️ | दाऊद और गोलियत #shorts",
+   "channel": "YeshuVaani Studio",
+   "views": 51,
+   "publishedAt": "2026-12-02T09:30:21Z",
+   "tags": [
+    "दाऊदऔरगोलियत",
+    "बाइबलकहानी",
+    "यीशु",
+    "hindibible",
+    "biblestoryinhindi",
+    "davidandgoliath"
+   ]
+  },
+  {
    "id": "K62a2yoQ6BE",
    "lang": "hi",
    "title": "स्वर्ग की सीढ़ी का रहस्य! 😳 याकूब का सपना और यीशु | Bible Secrets Hindi #shorts",
    "channel": "YeshuVaani Studio",
-   "views": 45,
+   "views": 46,
    "publishedAt": "2026-11-23T11:30:06Z",
    "tags": [
     "याकूबकीसीढ़ी",
