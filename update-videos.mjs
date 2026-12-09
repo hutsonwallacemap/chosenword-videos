@@ -6,6 +6,10 @@
 //
 //   YT_API_KEY=... node update-videos.mjs
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+
+// Where the mp4 files of this repository are served from (a CDN in front of GitHub)
+const MP4_BASE = 'https://cdn.jsdelivr.net/gh/hutsonwallacemap/chosenword-videos@main/mp4/';
 
 const KEY = process.env.YT_API_KEY;
 if (!KEY) {
@@ -50,15 +54,24 @@ const playlistVideos = async (playlistId) => {
   return out;
 };
 
-// YouTube keeps a playlist of only the Shorts of a channel ("UUSH" + id).
-// If it isn't there, all uploads are used instead.
+// A channel's newest videos: the Shorts playlist ("UUSH" + id) AND the newest uploads
+// ("UU" + id), joined. YouTube is slow to put a new video in the Shorts playlist (and leaves
+// out some), so reading only that list made new videos show up late or never.
+// Long videos are dropped later, by their length.
 const channelShorts = async (id) => {
-  try {
-    const shorts = await playlistVideos(`UUSH${id.slice(2)}`);
-    if (shorts.length) return shorts;
-  } catch (e) {}
-  return playlistVideos(`UU${id.slice(2)}`);
+  const lists = [];
+  try { lists.push(await playlistVideos(`UUSH${id.slice(2)}`)); } catch (e) {}
+  try { lists.push((await playlistVideos(`UU${id.slice(2)}`)).slice(0, 200)); } catch (e) {}
+  const seen = new Set();
+  return lists.flat().filter(v => !seen.has(v.id) && seen.add(v.id));
 };
+
+// "PT1M5S" -> 65 seconds
+const seconds = (iso) => {
+  const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || '');
+  return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : Infinity;
+};
+const MAX_SECONDS = 185; // a Short is at most 3 minutes
 
 // View counts are rounded (2 significant figures: 1234 -> 1200), so the file
 // only changes when a video's views really grow, not on every hourly run
@@ -72,15 +85,20 @@ const roundViews = (n) => {
 // (the same request, so no extra API quota)
 const playable = async (videos) => {
   const views = new Map();
+  const dropped = []; // why a video is not in the app (shown in the job log)
   for (let i = 0; i < videos.length; i += 50) {
     const ids = videos.slice(i, i + 50).map(v => v.id).join(',');
-    const body = await get('videos', { part: 'status,statistics', id: ids });
+    const body = await get('videos', { part: 'status,statistics,contentDetails', id: ids });
     for (const v of body.items || []) {
-      if (v.status?.embeddable && v.status?.privacyStatus === 'public' && !v.status?.madeForKids) {
-        views.set(v.id, roundViews(Number(v.statistics?.viewCount) || 0));
-      }
+      const title = (videos.find(x => x.id === v.id)?.title || v.id).slice(0, 50);
+      if (v.status?.privacyStatus !== 'public') dropped.push(`${title}: not public (${v.status?.privacyStatus}). Set it to Public in YouTube Studio.`);
+      else if (!v.status?.embeddable) dropped.push(`${title}: embedding is off. Turn on "Allow embedding" in YouTube Studio.`);
+      else if (v.status?.madeForKids) dropped.push(`${title}: marked "Made for kids" (YouTube does not let other apps play those).`);
+      else if (seconds(v.contentDetails?.duration) > MAX_SECONDS) { /* a long video, not a Short: left out quietly */ }
+      else views.set(v.id, roundViews(Number(v.statistics?.viewCount) || 0));
     }
   }
+  for (const d of dropped) console.log(`  skipped  ${d}`);
   return videos.filter(v => views.has(v.id)).map(v => ({ ...v, views: views.get(v.id) }));
 };
 
@@ -98,11 +116,20 @@ for (const { lang, channel } of channels) {
   const videos = await playable(await channelShorts(id));
   console.log(`${channel} (${lang}): ${videos.length} videos`);
   for (const v of videos) {
-    all.push({ id: v.id, lang, title: v.title, channel: v.channel, views: v.views, publishedAt: v.publishedAt, tags: hashtags(`${v.title} ${v.description}`) });
+    const entry = { id: v.id, lang, title: v.title, channel: v.channel, views: v.views, publishedAt: v.publishedAt, tags: hashtags(`${v.title} ${v.description}`) };
+    // mp4/<video id>.mp4 in this repository: the app plays it in its own player (instant start)
+    if (existsSync(new URL(`./mp4/${v.id}.mp4`, import.meta.url))) entry.src = `${MP4_BASE}${v.id}.mp4`;
+    all.push(entry);
   }
 }
-// Most viewed first; equal views: newest first
-all.sort((a, b) => (b.views - a.views) || (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+// New videos first (the last 14 days, newest on top), then the rest, most viewed first.
+// (Most viewed first alone put a new video, with no views yet, at the very end of the feed.)
+const FRESH_DAYS = 14;
+const cutoff = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString();
+const isNew = (v) => (v.publishedAt || '') >= cutoff;
+all.sort((a, b) => (isNew(b) - isNew(a))
+  || (isNew(a) ? (b.publishedAt || '').localeCompare(a.publishedAt || '') : 0)
+  || (b.views - a.views) || (b.publishedAt || '').localeCompare(a.publishedAt || ''));
 
 const file = new URL('./videos.json', import.meta.url);
 const next = JSON.stringify({ updatedAt: new Date().toISOString(), videos: all }, null, 1);
