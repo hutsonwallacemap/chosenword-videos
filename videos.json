@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:29:53.487Z",
+ "updatedAt": "2026-12-30T17:44:51.237Z",
  "videos": [
   {
    "id": "mFj2E--CpLc",
@@ -194,22 +194,6 @@
    ]
   },
   {
-   "id": "9sqyrjyV-Rw",
-   "lang": "en",
-   "title": "A viper bit onto Paul's hand 😱 | Acts 28",
-   "channel": "Chosen Word Bible",
-   "views": 1100,
-   "publishedAt": "2026-12-16T11:30:10Z",
-   "tags": [
-    "reels",
-    "biblestory",
-    "biblefacts",
-    "biblequiz",
-    "jesus",
-    "christianreels"
-   ]
-  },
-  {
    "id": "F0s5MA33Xw8",
    "lang": "en",
    "title": "Was Jesus Really Born on December 25? 🤔🎄 | What the Bible Says #shorts",
@@ -287,6 +271,22 @@
     "yeshu",
     "25december",
     "biblefacts"
+   ]
+  },
+  {
+   "id": "9sqyrjyV-Rw",
+   "lang": "en",
+   "title": "A viper bit onto Paul's hand 😱 | Acts 28",
+   "channel": "Chosen Word Bible",
+   "views": 1100,
+   "publishedAt": "2026-12-16T11:30:10Z",
+   "tags": [
+    "reels",
+    "biblestory",
+    "biblefacts",
+    "biblequiz",
+    "jesus",
+    "christianreels"
    ]
   },
   {
@@ -447,7 +447,7 @@
    "lang": "hi",
    "title": "बाइबल का सबसे पहला शब्द क्या था? 😮 | बेरेशीत | उत्पत्ति 1:1 का रहस्य #shorts",
    "channel": "YeshuVaani Studio",
-   "views": 99,
+   "views": 100,
    "publishedAt": "2026-12-14T01:30:14Z",
    "tags": [
     "bible",
@@ -479,7 +479,7 @@
    "lang": "hi",
    "title": "कौवे रोज़ खाना लाते थे! 😲 परमेश्वर का अनोखा इंतज़ाम | 1 राजाओं 17",
    "channel": "YeshuVaani Studio",
-   "views": 96,
+   "views": 97,
    "publishedAt": "2026-12-16T01:30:09Z",
    "tags": [
     "reels",
@@ -511,7 +511,7 @@
    "lang": "hi",
    "title": "क्या आदम से पहले भी एक दुनिया थी? 🌍 | गैप थ्योरी | उत्पत्ति 1:1–2 #shorts",
    "channel": "YeshuVaani Studio",
-   "views": 91,
+   "views": 92,
    "publishedAt": "2026-12-13T01:30:30Z",
    "tags": [
     "bible",
@@ -672,6 +672,22 @@
    ]
   },
   {
+   "id": "4Ln2JU09-qo",
+   "lang": "hi",
+   "title": "गदही बोल पड़ी! 😱 और मालिक की जान बचा ली | गिनती 22",
+   "channel": "YeshuVaani Studio",
+   "views": 40,
+   "publishedAt": "2026-12-15T01:30:06Z",
+   "tags": [
+    "reels",
+    "biblestory",
+    "biblestoryhindi",
+    "बाइबलकीकहानी",
+    "yeshu",
+    "hindibible"
+   ]
+  },
+  {
    "id": "v8J6HttSMDo",
    "lang": "hi",
    "title": "नूह की नाव कितनी बड़ी थी? 😳 असली आकार + छिपा रहस्य | Bible Story Hindi #shorts",
@@ -685,22 +701,6 @@
     "biblekikahaniyan",
     "yeshumasih",
     "बाइबलरहस्य"
-   ]
-  },
-  {
-   "id": "4Ln2JU09-qo",
-   "lang": "hi",
-   "title": "गदही बोल पड़ी! 😱 और मालिक की जान बचा ली | गिनती 22",
-   "channel": "YeshuVaani Studio",
-   "views": 37,
-   "publishedAt": "2026-12-15T01:30:06Z",
-   "tags": [
-    "reels",
-    "biblestory",
-    "biblestoryhindi",
-    "बाइबलकीकहानी",
-    "yeshu",
-    "hindibible"
    ]
   }
  ]
